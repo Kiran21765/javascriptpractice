@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web-Slinger | Comic 3D Experience</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        .comic-text {
+            -webkit-text-stroke: 3px black;
+            text-shadow: 8px 8px 0px #000;
+        }
+        .stroke-white {
+            -webkit-text-stroke: 2px white;
+        }
+        .stroke-white-thin {
+            -webkit-text-stroke: 1px white;
+        }
+    </style>
+</head>
+<body class="relative w-full font-sans select-none">
+
+<!-- 3D Canvas Background -->
+<div class="fixed inset-0 z-0 pointer-events-none">
+    <canvas id="webgl-canvas" class="w-full h-full"></canvas>
+</div>
+
+<!-- HTML Content Overlays -->
+<div class="relative z-10 w-full">
+    <!-- Section 1: Intro -->
+    <section class="comic-panel h-screen flex flex-col items-center justify-center pointer-events-none opacity-0 translate-y-[50px]">
+        <h1 class="text-7xl md:text-9xl font-black uppercase tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-red-500 to-yellow-500 stroke-white">
+            Web-Slinger
+        </h1>
+        <p class="mt-4 text-xl font-bold bg-black px-4 py-2 uppercase border-2 border-white skew-x-12">
+            Scroll to dive
+        </p>
+    </section>
+
+    <!-- Section 2: Whoosh -->
+    <section class="comic-panel h-[150vh] flex items-center justify-center pointer-events-none opacity-0 translate-y-[50px]">
+        <div class="onomatopoeia text-7xl md:text-9xl font-black uppercase italic comic-text text-blue-500 scale-0">
+            WHOOSH!
+        </div>
+    </section>
+
+    <!-- Section 3: Thwip -->
+    <section class="comic-panel h-[200vh] flex items-center justify-center pointer-events-none opacity-0 translate-y-[50px]">
+        <div class="onomatopoeia text-7xl md:text-9xl font-black uppercase italic comic-text text-red-500 scale-0">
+            THWIP!
+        </div>
+    </section>
+
+    <!-- Section 4: Zoom -->
+    <section class="comic-panel h-[150vh] flex items-center justify-end pr-[10%] pointer-events-none opacity-0 translate-y-[50px]">
+        <div class="onomatopoeia text-7xl md:text-9xl font-black uppercase italic comic-text text-yellow-500 scale-0">
+            ZOOOM
+        </div>
+    </section>
+
+    <!-- Section 5: Landing -->
+    <section class="comic-panel h-screen flex flex-col items-center justify-center bg-gradient-to-t from-black via-black/60 to-transparent opacity-0 translate-y-[50px]">
+        <h2 class="text-5xl font-black uppercase tracking-wide stroke-white-thin">
+            Hero Landing
+        </h2>
+        <button class="mt-8 px-8 py-4 bg-red-600 text-white font-bold uppercase tracking-widest hover:bg-red-500 transition-colors skew-x-[-10deg] border-2 border-white cursor-pointer pointer-events-auto shadow-[5px_5px_0px_#fff]">
+            Discover More
+        </button>
+    </section>
+</div>
+
+<!-- Scripts: Three.js, GSAP, and Lenis -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+
+<script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // 1. Setup Scroll Tracking Object
+    const scrollData = { progress: 0 };
+
+    // 2. Initialize Lenis Smooth Scroll
+    const lenis = new Lenis({ duration: 1.2, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0);
+
+    // Global ScrollTrigger to track overall progress
+    ScrollTrigger.create({
+        trigger: "body",
+        start: "top top",
+        end: "bottom bottom",
+        scrub: 0.5,
+        onUpdate: (self) => { scrollData.progress = self.progress; }
+    });
+
+    // 3. HTML Panel & Text Pop Animations
+    gsap.utils.toArray(".comic-panel").forEach((panel) => {
+        gsap.to(panel, {
+            opacity: 1,
+            y: 0,
+            scrollTrigger: {
+                trigger: panel,
+                start: "top 75%",
+                end: "top 25%",
+                scrub: true
+            }
+        });
+    });
+
+    gsap.utils.toArray(".onomatopoeia").forEach((word) => {
+        gsap.fromTo(word,
+            { scale: 0, rotation: -20 },
+            {
+                scale: 1,
+                rotation: () => Math.random() * 20 - 10,
+                ease: "elastic.out(1, 0.3)",
+                duration: 1,
+                scrollTrigger: {
+                    trigger: word,
+                    start: "top 75%",
+                    toggleActions: "play reverse play reverse"
+                }
+            }
+        );
+    });
+
+    // 4. Three.js Engine Setup
+    const canvas = document.getElementById('webgl-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.shadowMap.enabled = true;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#0a0a16');
+    scene.fog = new THREE.FogExp2('#0a0a16', 0.005);
+
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+
+    // Lighting
+    const ambientLight = new THREE.AmbientLight('#ffffff', 0.7);
+    scene.add(ambientLight);
+
+    const dirLight = new THREE.DirectionalLight('#ffffff', 1.5);
+    dirLight.position.set(10, 20, 10);
+    dirLight.castShadow = true;
+    scene.add(dirLight);
+
+    // Procedural City Buildings
+    const buildingGeo = new THREE.BoxGeometry(1, 1, 1);
+    const buildingMat = new THREE.MeshPhongMaterial({ color: '#16213e' });
+
+    for (let i = 0; i < 50; i++) {
+        const mesh = new THREE.Mesh(buildingGeo, buildingMat);
+        const height = 20 + Math.random() * 60;
+        let x = (Math.random() - 0.5) * 100;
+        const z = -Math.random() * 300;
+
+        if (Math.abs(x) < 15) x += x > 0 ? 15 : -15;
+
+        mesh.scale.set(10 + Math.random() * 10, height, 10 + Math.random() * 10);
+        mesh.position.set(x, height / 2, z);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        scene.add(mesh);
+    }
+
+    // Floor Plane
+    const floorGeo = new THREE.PlaneGeometry(500, 500);
+    const floorMat = new THREE.MeshPhongMaterial({ color: '#1a1a2e' });
+    const floor = new THREE.Mesh(floorGeo, floorMat);
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.set(0, 0, -150);
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    // The Hero Capsule
+    const heroGeo = new THREE.CapsuleGeometry(0.5, 1, 4, 8);
+    const heroMat = new THREE.MeshPhongMaterial({ color: '#ff0000' });
+    const hero = new THREE.Mesh(heroGeo, heroMat);
+    hero.castShadow = true;
+    scene.add(hero);
+
+    // Web Line
+    const lineMat = new THREE.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.6 });
+    const lineGeo = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3));
+    const webLine = new THREE.Line(lineGeo, lineMat);
+    scene.add(webLine);
+
+    // 3D Motion Path Definition
+    const path = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, 50, 0),
+        new THREE.Vector3(0, 10, -50),
+        new THREE.Vector3(20, 25, -100),
+        new THREE.Vector3(-20, 15, -150),
+        new THREE.Vector3(0, 30, -200),
+        new THREE.Vector3(0, 5, -250)
+    ], false, 'catmullrom', 0.5);
+
+    // 5. Animation Loop
+    function animate() {
+        requestAnimationFrame(animate);
+
+        const p = scrollData.progress;
+        const camPos = path.getPointAt(p);
+        const lookAtPos = path.getPointAt(Math.min(p + 0.05, 1));
+        const bob = Math.sin(p * Math.PI * 10) * 2;
+
+        // Camera follow path
+        camPos.y += bob;
+        camera.position.lerp(camPos, 0.1);
+        camera.lookAt(lookAtPos);
+
+        // Hero follow path slightly ahead of camera
+        const heroPos = path.getPointAt(Math.min(p + 0.02, 1));
+        heroPos.y += bob - 2;
+        hero.position.lerp(heroPos, 0.1);
+        hero.lookAt(lookAtPos);
+
+        // Dynamic roll banking
+        const roll = (heroPos.x - camPos.x) * 0.1;
+        hero.rotation.z = THREE.MathUtils.lerp(hero.rotation.z, -roll, 0.1);
+
+        // Update Dynamic Web Lines
+        const linePositions = webLine.geometry.attributes.position.array;
+        linePositions[0] = hero.position.x;
+        linePositions[1] = hero.position.y;
+        linePositions[2] = hero.position.z;
+
+        if (p > 0.2 && p < 0.4) {
+            linePositions[3] = 20; linePositions[4] = 30; linePositions[5] = -20;
+        } else if (p > 0.5 && p < 0.7) {
+            linePositions[3] = -20; linePositions[4] = 30; linePositions[5] = -20;
+        } else {
+            linePositions[3] = hero.position.x; linePositions[4] = hero.position.y; linePositions[5] = hero.position.z;
+        }
+        webLine.geometry.attributes.position.needsUpdate = true;
+
+        renderer.render(scene, camera);
+    }
+
+    animate();
+
+    // Window Resizing Handlers
+    window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+</script>
+</body>
+</html>

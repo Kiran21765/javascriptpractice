@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPIDER-MAN: Tactical Database</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,700;0,900;1,900&display=swap');
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #050505;
+            overflow: hidden; /* Starts locked; unlocked upon start */
+            margin: 0;
+            padding: 0;
+        }
+        .yt-bg-wrapper {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100vw;
+            height: 56.25vw;
+            min-height: 100vh;
+            min-width: 177.77vh;
+            pointer-events: none;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ef4444;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b91c1c;
+        }
+        /* Neon text glowing effects */
+        .neon-text-red {
+            text-shadow: 0 0 10px rgba(239, 68, 68, 0.7), 0 0 20px rgba(239, 68, 68, 0.5);
+        }
+    </style>
+</head>
+<body class="text-white select-none">
+
+<div id="intro-screen" class="fixed inset-0 flex flex-col justify-center items-center z-50 bg-[#000]">
+    <div class="text-center space-y-6 px-4">
+        <h1 class="text-5xl md:text-8xl font-black italic tracking-tighter text-white drop-shadow-[0_0_20px_rgba(239,68,68,0.8)]">SPIDER-MAN</h1>
+        <p class="text-zinc-500 text-sm max-w-lg mx-auto uppercase tracking-widest">
+            Tactical Action Clip & Archive Database<br/>
+        </p>
+        <button id="start-btn" class="relative group overflow-hidden px-10 py-5 bg-red-600 rounded-lg text-xs font-black tracking-[0.3em] uppercase transition-all duration-300 shadow-2xl shadow-red-600/50 opacity-50 cursor-not-allowed">
+            <span class="relative z-10" id="btn-text">LOADING SYSTEM ARCHIVE...</span>
+        </button>
+    </div>
+</div>
+
+<div id="main-content" class="opacity-0 w-full">
+
+    <section class="relative h-screen w-full flex items-center justify-center overflow-hidden bg-black">
+        <div id="trailer-video-container" class="absolute inset-0 z-0 opacity-0 pointer-events-none overflow-hidden bg-black">
+            <div id="yt-player" class="yt-bg-wrapper"></div>
+        </div>
+
+        <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-black/50 z-1"></div>
+
+        <div id="video-overlay" class="absolute inset-0 flex flex-col justify-center items-center z-10 pointer-events-none opacity-0 text-center px-4">
+            <h2 class="text-4xl md:text-7xl font-black italic tracking-tighter text-red-600 drop-shadow-[0_0_30px_rgba(239,68,68,0.6)]">
+                DOC OCK BRIDGE FIGHT
+            </h2>
+            <p class="text-zinc-300 text-xs md:text-sm tracking-[0.3em] uppercase mt-2 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
+                Initiating Combat Sequence Simulation
+            </p>
+        </div>
+
+        <div id="scroll-prompt" class="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center opacity-0 transition-opacity duration-1000">
+            <span class="text-xs tracking-[0.4em] text-red-500 font-bold uppercase animate-pulse mb-2">SCROLL DOWN TO ACCESS INTEL</span>
+            <div class="w-1 h-12 bg-gradient-to-b from-red-600 to-transparent animate-bounce rounded-full"></div>
+        </div>
+    </section>
+
+    <section class="relative min-h-screen w-full py-24 px-6 md:px-24 flex flex-col justify-center bg-[#050505] border-t border-zinc-900/50">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6 scroll-reveal-left">
+                <span class="text-red-500 font-bold uppercase tracking-widest text-sm">// SUBJECT DOSSIER</span>
+                <h2 class="text-4xl md:text-6xl font-black italic tracking-tight">PETER PARKER</h2>
+                <p class="text-zinc-400 text-sm md:text-base leading-relaxed font-light">
+                    Bitten by a genetically modified spider, high school student Peter Parker gained incredible arachnid-like abilities. Operating out of Queens, New York, he balances the trials of youth with a monumental, self-imposed responsibility.
+                </p>
+                <blockquote class="border-l-4 border-red-600 pl-4 italic text-zinc-300 text-lg">
+                    "With great power comes great responsibility."
+                </blockquote>
+            </div>
+
+            <div class="bg-zinc-950 p-8 rounded-xl border border-zinc-900 space-y-6 scroll-reveal-right">
+                <h3 class="font-bold text-lg tracking-widest text-red-500 uppercase">// BIOMETRIC ANALYTICS</h3>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between text-xs font-bold tracking-wider mb-1">
+                            <span>REACTION SPEED (SPIDEY SENSE)</span>
+                            <span class="text-red-500">99%</span>
+                        </div>
+                        <div class="h-1.5 w-full bg-zinc-900 rounded-full overflow-hidden">
+                            <div class="stat-bar h-full bg-red-600 rounded-full" style="width: 0%;" data-target="99%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs font-bold tracking-wider mb-1">
+                            <span>AGILITY & BALANCE</span>
+                            <span class="text-red-500">95%</span>
+                        </div>
+                        <div class="h-1.5 w-full bg-zinc-900 rounded-full overflow-hidden">
+                            <div class="stat-bar h-full bg-red-600 rounded-full" style="width: 0%;" data-target="95%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs font-bold tracking-wider mb-1">
+                            <span>PHYSICAL STRENGTH</span>
+                            <span class="text-red-500">88%</span>
+                        </div>
+                        <div class="h-1.5 w-full bg-zinc-900 rounded-full overflow-hidden">
+                            <div class="stat-bar h-full bg-red-600 rounded-full" style="width: 0%;" data-target="88%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs font-bold tracking-wider mb-1">
+                            <span>INTELLECT & WEB TECH</span>
+                            <span class="text-red-500">92%</span>
+                        </div>
+                        <div class="h-1.5 w-full bg-zinc-900 rounded-full overflow-hidden">
+                            <div class="stat-bar h-full bg-red-600 rounded-full" style="width: 0%;" data-target="92%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="relative min-h-screen w-full py-24 px-6 md:px-24 bg-black flex flex-col justify-center border-t border-zinc-900/50">
+        <div class="max-w-6xl mx-auto w-full">
+            <div class="text-center mb-16 scroll-reveal-up">
+                <span class="text-red-500 font-bold uppercase tracking-widest text-sm">// LAB INVENTORY</span>
+                <h2 class="text-4xl md:text-5xl font-black italic tracking-tight mt-2">THE TACTICAL SUIT SPECS</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="suit-card bg-zinc-950 border border-zinc-900 p-6 rounded-xl hover:border-red-600 transition-all duration-300 group">
+                    <div class="h-48 bg-zinc-900 rounded-lg mb-6 flex items-center justify-center text-zinc-700 group-hover:text-red-500 transition-colors">
+                        <svg class="w-16 h-16 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </div>
+                    <span class="text-xs text-red-500 font-bold tracking-widest uppercase">STARK DESIGN</span>
+                    <h3 class="text-xl font-bold tracking-tight mt-1 mb-2 text-white">INTEGRATED SUIT</h3>
+                    <p class="text-xs text-zinc-400 leading-relaxed">Synthesizes nanotech defenses directly into the classic mesh, enhancing impact absorption and offering dynamic interface HUD capabilities.</p>
+                </div>
+
+                <div class="suit-card bg-zinc-950 border border-zinc-900 p-6 rounded-xl hover:border-red-600 transition-all duration-300 group">
+                    <div class="h-48 bg-zinc-900 rounded-lg mb-6 flex items-center justify-center text-zinc-700 group-hover:text-red-500 transition-colors">
+                        <svg class="w-16 h-16 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <span class="text-xs text-red-500 font-bold tracking-widest uppercase">AVENGERS ASSEMBLED</span>
+                    <h3 class="text-xl font-bold tracking-tight mt-1 mb-2 text-white">IRON SPIDER</h3>
+                    <p class="text-xs text-zinc-400 leading-relaxed">A high-yield orbital titanium alloy exoskeleton. Outfitted with responsive golden mechanical pincers (Waldoes) for terrain traversal and heavy combat operations.</p>
+                </div>
+
+                <div class="suit-card bg-zinc-950 border border-zinc-900 p-6 rounded-xl hover:border-red-600 transition-all duration-300 group">
+                    <div class="h-48 bg-zinc-900 rounded-lg mb-6 flex items-center justify-center text-zinc-700 group-hover:text-red-500 transition-colors">
+                        <svg class="w-16 h-16 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 009 11.571V9a4 4 0 00-4-4V3M22 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 0015 11.571V9a4 4 0 00-4-4V3M11 7a2 2 0 11-4 0 2 2 0 014 0zM21 7a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                    </div>
+                    <span class="text-xs text-red-500 font-bold tracking-widest uppercase">STREET SENTRY</span>
+                    <h3 class="text-xl font-bold tracking-tight mt-1 mb-2 text-white">UPGRADED CLASSIC</h3>
+                    <p class="text-xs text-zinc-400 leading-relaxed">Handmade reinforced fabric prioritizing maximum agility and weight reduction. Upgraded with custom synthetic advanced web-formula cartridge holders.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="relative min-h-screen w-full py-24 px-6 md:px-24 bg-[#050505] flex flex-col justify-center border-t border-zinc-900/50">
+        <div class="max-w-6xl mx-auto w-full">
+            <div class="text-center mb-16 video-header">
+                <span class="text-red-500 font-bold uppercase tracking-widest text-sm">// MULTIMEDIA LOGS</span>
+                <h2 class="text-4xl md:text-5xl font-black italic tracking-tight mt-2">ACTIVE COMBAT ARCHIVES</h2>
+                <p class="text-zinc-500 text-xs md:text-sm mt-2 uppercase tracking-widest">Click on any log tile to initiate direct live satellite playback</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="video-card group cursor-pointer bg-zinc-950 border border-zinc-900 hover:border-red-500 rounded-xl overflow-hidden transition-all duration-300" onclick="openVideoModal('JfVOs4VSpmA')">
+                    <div class="relative h-48 bg-zinc-900 flex items-center justify-center overflow-hidden">
+                        <img src="https://img.youtube.com/vi/JfVOs4VSpmA/mqdefault.jpg" alt="No Way Home Trailer" class="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+                            <div class="w-16 h-16 rounded-full bg-red-600/90 group-hover:bg-red-500 flex items-center justify-center shadow-lg group-hover:scale-110 transition-all duration-300">
+                                <svg class="w-8 h-8 text-white fill-current ml-1" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-red-500 font-bold uppercase tracking-widest">COMBAT LOG 01</span>
+                        <h3 class="text-lg font-bold tracking-tight text-white mt-1">Multi-Verse Collision</h3>
+                        <p class="text-xs text-zinc-400 mt-2">Relive the dimensional rifts and the alliance of Peter Parker variations on Liberty Island.</p>
+                    </div>
+                </div>
+
+                <div class="video-card group cursor-pointer bg-zinc-950 border border-zinc-900 hover:border-red-500 rounded-xl overflow-hidden transition-all duration-300" onclick="openVideoModal('tg52up16eq0')">
+                    <div class="relative h-48 bg-zinc-900 flex items-center justify-center overflow-hidden">
+                        <img src="https://img.youtube.com/vi/tg52up16eq0/mqdefault.jpg" alt="Spider-Man Homecoming" class="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+                            <div class="w-16 h-16 rounded-full bg-red-600/90 group-hover:bg-red-500 flex items-center justify-center shadow-lg group-hover:scale-110 transition-all duration-300">
+                                <svg class="w-8 h-8 text-white fill-current ml-1" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-red-500 font-bold uppercase tracking-widest">COMBAT LOG 02</span>
+                        <h3 class="text-lg font-bold tracking-tight text-white mt-1">Stark Tech Integration</h3>
+                        <p class="text-xs text-zinc-400 mt-2">First flight of the Stark Industries high-altitude prototype armor during the ferry rescue event.</p>
+                    </div>
+                </div>
+
+                <div class="video-card group cursor-pointer bg-zinc-950 border border-zinc-900 hover:border-red-500 rounded-xl overflow-hidden transition-all duration-300" onclick="openVideoModal('shW9i6k8Mc0')">
+                    <div class="relative h-48 bg-zinc-900 flex items-center justify-center overflow-hidden">
+                        <img src="https://img.youtube.com/vi/shW9i6k8Mc0/mqdefault.jpg" alt="Spider-Man Far From Home" class="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+                            <div class="w-16 h-16 rounded-full bg-red-600/90 group-hover:bg-red-500 flex items-center justify-center shadow-lg group-hover:scale-110 transition-all duration-300">
+                                <svg class="w-8 h-8 text-white fill-current ml-1" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-red-500 font-bold uppercase tracking-widest">COMBAT LOG 03</span>
+                        <h3 class="text-lg font-bold tracking-tight text-white mt-1">London Bridge Illusion</h3>
+                        <p class="text-xs text-zinc-400 mt-2">Combating drones and advanced holographic projections utilizing Spider-Sense radar mechanics.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="relative min-h-screen w-full py-24 px-6 md:px-24 bg-black flex flex-col justify-center border-t border-zinc-900/50 overflow-hidden">
+        <div class="max-w-7xl mx-auto w-full">
+            <div class="text-center mb-16 gallery-header">
+                <span class="text-red-500 font-bold uppercase tracking-widest text-sm">// SATELLITE PHOTO DOSSIERS</span>
+                <h2 class="text-4xl md:text-5xl font-black italic tracking-tight mt-2">15 COMBAT STILLS</h2>
+                <p class="text-zinc-500 text-xs md:text-sm mt-2 uppercase tracking-widest">High-resolution realistic neural photographs from field ops</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <div class="gallery-card relative h-[380px] rounded-xl overflow-hidden border border-zinc-900 group">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/8784464899382017398_0" alt="Spider-Man Photo 1" class="gallery-img absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 scale-105 group-hover:scale-100 transition-all duration-700 ease-out">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-80"></div>
+                    <div class="absolute bottom-4 left-4 z-10"><span class="text-[10px] text-zinc-400 tracking-widest uppercase">// CAPTURE_A01</span></div>
+                </div>
+                <div class="gallery-card relative h-[380px] rounded-xl overflow-hidden border border-zinc-900 group">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/8784464899382017398_1" alt="Spider-Man Photo 2" class="gallery-img absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 scale-105 group-hover:scale-100 transition-all duration-700 ease-out">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-80"></div>
+                    <div class="absolute bottom-4 left-4 z-10"><span class="text-[10px] text-zinc-400 tracking-widest uppercase">// CAPTURE_A02</span></div>
+                </div>
+                <div class="gallery-card relative h-[380px] rounded-xl overflow-hidden border border-zinc-900 group">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/8784464899382017398_2" alt="Spider-Man Photo 3" class="gallery-img absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 scale-105 group-hover:scale-100 transition-all duration-700 ease-out">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-80"></div>
+                    <div class="absolute bottom-4 left-4 z-10"><span class="text-[10px] text-zinc-400 tracking-widest uppercase">// CAPTURE_A03</span></div>
+                </div>
+
+                <div class="gallery-card relative h-[380px] rounded-xl overflow-hidden border border-zinc-900 group">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/8784464899382017398_3" alt="Spider-Man Photo 4" class="gallery-img absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 scale-105 group-hover:scale-100 transition-all duration-700 ease-out">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-80"></div>
+                    <div class="absolute bottom-4 left-4 z-10"><span class="text-[10px] text-zinc-400 tracking-widest uppercase">// CAPTURE_B01</span></div>
+                </div>
+                <div class="gallery-card relative h-[380px] rounded-xl overflow-hidden border border-zinc-900 group">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/8784464899382017398_4" alt="Spider-Man Photo 5" class="gallery-img absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 scale-105 group-hover:scale-100 transition-all duration-700 ease-out">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-80"></div>
+                    <div class="absolute bottom-4 left-4 z-10"><span class="text-[10px] text-zinc-400 tracking-widest uppercase">// CAPTURE_B02</span></div>
+                </div>
+                <div class="gallery-card relative h-[380px] rounded-xl overflow-hidden border border-zinc-900 group">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/8784464899382017398_5" alt="Spider-Man Photo 6" class="gallery-img absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 scale-105 group-hover:scale-100 transition-all duration-700 ease-out">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-80"></div>
+                    <div class="absolute bottom-4 left-4 z-10"><span class="text-[10px] text-zinc-400 tracking-widest uppercase">// CAPTURE_B03</span></div>
+                </div>
+
+                <div class="gallery-card relative h-[380px] rounded-xl overflow-hidden border border-zinc-900 group">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/8784464899382017398_6" alt="Spider-Man Photo 7" class="gallery-img absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 scale-105 group-hover:scale-100 transition-all duration-700 ease-out">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-80"></div>
+                    <div class="absolute bottom-4 left-4 z-10"><span class="text-[10px] text-zinc-400 tracking-widest uppercase">// CAPTURE_C01</span></div>
+                </div>
+                <div class="gallery-card relative h-[380px] rounded-xl overflow-hidden border border-zinc-900 group">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/8784464899382017398_7" alt="Spider-Man Photo 8" class="gallery-img absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 scale-105 group-hover:scale-100 transition-all duration-700 ease-out">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-80"></div>
+                    <div class="absolute bottom-4 left-4 z-10"><span class="text-[10px] text-zinc-400 tracking-widest uppercase">// CAPTURE_C02</span></div>
+                </div>
+                <div class="gallery-card relative h-[380px] rounded-xl overflow-hidden border border-zinc-900 group">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/8784464899382017398_8" alt="Spider-Man Photo 9" class="gallery-img absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 scale-105 group-hover:scale-100 transition-all duration-700 ease-out">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-80"></div>
+                    <div class="absolute bottom-4 left-4 z-10"><span class="text-[10px] text-zinc-400 tracking-widest uppercase">// CAPTURE_C03</span></div>
+                </div>
+
+                <div class="gallery-card relative h-[380px] rounded-xl overflow-hidden border border-zinc-900 group">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/8784464899382017398_9" alt="Spider-Man Photo 10" class="gallery-img absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 scale-105 group-hover:scale-100 transition-all duration-700 ease-out">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-80"></div>
+                    <div class="absolute bottom-4 left-4 z-10"><span class="text-[10px] text-zinc-400 tracking-widest uppercase">// CAPTURE_D01</span></div>
+                </div>
+                <div class="gallery-card relative h-[380px] rounded-xl overflow-hidden border border-zinc-900 group">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/8784464899382017398_10" alt="Spider-Man Photo 11" class="gallery-img absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 scale-105 group-hover:scale-100 transition-all duration-700 ease-out">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-80"></div>
+                    <div class="absolute bottom-4 left-4 z-10"><span class="text-[10px] text-zinc-400 tracking-widest uppercase">// CAPTURE_D02</span></div>
+                </div>
+                <div class="gallery-card relative h-[380px] rounded-xl overflow-hidden border border-zinc-900 group">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/8784464899382017398_11" alt="Spider-Man Photo 12" class="gallery-img absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 scale-105 group-hover:scale-100 transition-all duration-700 ease-out">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-80"></div>
+                    <div class="absolute bottom-4 left-4 z-10"><span class="text-[10px] text-zinc-400 tracking-widest uppercase">// CAPTURE_D03</span></div>
+                </div>
+
+                <div class="gallery-card relative h-[380px] rounded-xl overflow-hidden border border-zinc-900 group">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/8784464899382017398_12" alt="Spider-Man Photo 13" class="gallery-img absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 scale-105 group-hover:scale-100 transition-all duration-700 ease-out">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-80"></div>
+                    <div class="absolute bottom-4 left-4 z-10"><span class="text-[10px] text-zinc-400 tracking-widest uppercase">// CAPTURE_E01</span></div>
+                </div>
+                <div class="gallery-card relative h-[380px] rounded-xl overflow-hidden border border-zinc-900 group">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/8784464899382017398_13" alt="Spider-Man Photo 14" class="gallery-img absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 scale-105 group-hover:scale-100 transition-all duration-700 ease-out">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-80"></div>
+                    <div class="absolute bottom-4 left-4 z-10"><span class="text-[10px] text-zinc-400 tracking-widest uppercase">// CAPTURE_E02</span></div>
+                </div>
+                <div class="gallery-card relative h-[380px] rounded-xl overflow-hidden border border-zinc-900 group">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/8784464899382017398_14" alt="Spider-Man Photo 15" class="gallery-img absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 scale-105 group-hover:scale-100 transition-all duration-700 ease-out">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-80"></div>
+                    <div class="absolute bottom-4 left-4 z-10"><span class="text-[10px] text-zinc-400 tracking-widest uppercase">// CAPTURE_E03</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="relative py-24 bg-[#020202] border-t border-zinc-900 overflow-hidden flex flex-col items-center justify-center text-center px-6">
+        <div class="absolute inset-0 bg-[linear-gradient(rgba(239,68,68,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(239,68,68,0.02)_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-px bg-gradient-to-r from-transparent via-red-600 to-transparent opacity-60"></div>
+
+        <div class="relative z-10 space-y-8 max-w-4xl">
+            <div class="flex items-center justify-center space-x-2">
+                <span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span>
+                <span class="text-xs font-black tracking-[0.5em] text-red-500 uppercase">// SYSTEM AUTHORSHIP VERIFIED</span>
+            </div>
+
+            <div class="space-y-4">
+                <h2 class="text-3xl md:text-5xl font-black italic tracking-tighter text-white">
+                    DEVELOPED BY <span id="glow-name" class="text-red-500 transition-colors duration-500 hover:text-white neon-text-red">KIRAN KUMAR K</span>
+                </h2>
+                <p class="text-zinc-500 text-xs md:text-sm max-w-2xl mx-auto leading-relaxed uppercase tracking-wider">
+                    Chief Architect of Interactive Core Networks, Interface Division of <span class="text-zinc-300 font-bold">Stark Network Systems</span> & <span class="text-zinc-300 font-bold">Oscorp Biometrics Lab</span>.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4 md:gap-8 text-zinc-600 text-[10px] tracking-widest uppercase">
+                <span class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-green-500 mr-2"></span>ONLINE FEED: LIVE</span>
+                <span>•</span>
+                <span>SECURITY: 2048-BIT SPIDER-CRYPT</span>
+                <span>•</span>
+                <span>STARK-HUD FIRMWARE: V4.92</span>
+            </div>
+
+            <div class="text-[9px] text-zinc-700 tracking-widest uppercase pt-4">
+                &copy; 2026 THE SPIDER-NET COGNITIVE DATABASE PROJECT. ALL WEB-CONSTRUCTS SECURED BY NANOTECH.
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+<div id="video-modal" class="fixed inset-0 z-50 bg-black/95 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
+    <button class="absolute top-6 right-6 text-white text-3xl font-light hover:text-red-500 transition-colors" onclick="closeVideoModal()">✕</button>
+    <div class="w-[90vw] max-w-[800px] aspect-video bg-black rounded-lg border border-zinc-800 overflow-hidden shadow-2xl">
+        <iframe id="modal-iframe" class="w-full h-full" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // --- 1. YOUTUBE IFRAME BACKGROUND API ---
+    let player;
+    let videoReady = false;
+
+    const tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    const firstScriptTag = document.getElementsByTagName('script')[0];
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+    function onYouTubeIframeAPIReady() {
+        player = new YT.Player('yt-player', {
+            videoId: 'JfVOs4VSpmA',
+            playerVars: {
+                'playsinline': 1,
+                'controls': 0,
+                'disablekb': 1,
+                'fs': 0,
+                'rel': 0,
+                'showinfo': 0,
+                'mute': 0,
+                'start': 130,
+                'end': 160,
+                'modestbranding': 1,
+                'vq': 'hd1080'
+            },
+            events: {
+                'onReady': onPlayerReady,
+                'onStateChange': onPlayerStateChange
+            }
+        });
+    }
+
+    function onPlayerReady(event) {
+        videoReady = true;
+        event.target.setPlaybackQuality('hd1080');
+
+        const btn = document.getElementById('start-btn');
+        const btnText = document.getElementById('btn-text');
+        btn.classList.remove('opacity-50', 'cursor-not-allowed');
+        btn.classList.add('hover:bg-red-500');
+        btnText.textContent = "INITIALIZE INTERACTIVE SITE";
+    }
+
+    function onPlayerStateChange(event) {
+        if (event.data === YT.PlayerState.ENDED) {
+            player.seekTo(130);
+            player.playVideo();
+        }
+    }
+
+    // --- 2. TRANSITION & SYSTEM BOOTING LOGIC ---
+    const startBtn = document.getElementById('start-btn');
+    const introScreen = document.getElementById('intro-screen');
+    const mainContent = document.getElementById('main-content');
+    const videoOverlay = document.getElementById('video-overlay');
+    const scrollPrompt = document.getElementById('scroll-prompt');
+
+    startBtn.addEventListener('click', () => {
+        if (!videoReady) return;
+
+        // Unlock scroll
+        document.body.style.overflowY = 'auto';
+
+        mainContent.classList.remove('opacity-0');
+        gsap.to(mainContent, { opacity: 1, duration: 0.5 });
+
+        gsap.to(introScreen, {
+            opacity: 0,
+            duration: 0.8,
+            onComplete: () => {
+                introScreen.style.display = 'none';
+
+                player.seekTo(130);
+                player.setPlaybackQuality('hd1080');
+                player.playVideo();
+
+                gsap.to('#trailer-video-container', { opacity: 1, duration: 1.5 });
+
+                gsap.to(videoOverlay, {
+                    opacity: 1,
+                    duration: 0.5,
+                    onComplete: () => {
+                        gsap.to(videoOverlay, {
+                            opacity: 0,
+                            duration: 1,
+                            delay: 4.5,
+                            onComplete: () => {
+                                gsap.to(scrollPrompt, { opacity: 1, duration: 1 });
+                            }
+                        });
+                    }
+                });
+            }
+        });
+    });
+
+    // --- 3. MODAL / LIGHTBOX CONTROLS ---
+    const videoModal = document.getElementById('video-modal');
+    const modalIframe = document.getElementById('modal-iframe');
+
+    function openVideoModal(videoId) {
+        // Pause backgound cinematic video
+        if (player && typeof player.pauseVideo === 'function') {
+            player.pauseVideo();
+        }
+        modalIframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+        videoModal.classList.remove('pointer-events-none', 'opacity-0');
+        videoModal.classList.add('opacity-100');
+    }
+
+    function closeVideoModal() {
+        videoModal.classList.add('pointer-events-none', 'opacity-0');
+        videoModal.classList.remove('opacity-100');
+        modalIframe.src = '';
+        // Resume background video
+        if (player && typeof player.playVideo === 'function') {
+            player.playVideo();
+        }
+    }
+
+    // --- 4. SCROLLTRIGGER ANIMATIONS ---
+
+    // Biometric left
+    gsap.from(".scroll-reveal-left", {
+        scrollTrigger: {
+            trigger: ".scroll-reveal-left",
+            start: "top 80%"
+        },
+        opacity: 0,
+        x: -100,
+        duration: 1,
+        ease: "power3.out"
+    });
+
+    // Biometric right
+    gsap.from(".scroll-reveal-right", {
+        scrollTrigger: {
+            trigger: ".scroll-reveal-right",
+            start: "top 80%"
+        },
+        opacity: 0,
+        x: 100,
+        duration: 1,
+        ease: "power3.out",
+        onComplete: () => {
+            document.querySelectorAll('.stat-bar').forEach(bar => {
+                const target = bar.getAttribute('data-target');
+                gsap.to(bar, {
+                    width: target,
+                    duration: 1.5,
+                    ease: "power2.out"
+                });
+            });
+        }
+    });
+
+    // Suite gallery heading
+    gsap.from(".scroll-reveal-up", {
+        scrollTrigger: {
+            trigger: ".scroll-reveal-up",
+            start: "top 85%"
+        },
+        opacity: 0,
+        y: 50,
+        duration: 1,
+        ease: "power3.out"
+    });
+
+    // Suite card stagger
+    gsap.from(".suit-card", {
+        scrollTrigger: {
+            trigger: ".suit-card",
+            start: "top 80%"
+        },
+        opacity: 0,
+        y: 60,
+        duration: 0.8,
+        stagger: 0.2,
+        ease: "power2.out"
+    });
+
+    // Active Combat Video Feed Grid entry
+    gsap.from(".video-header", {
+        scrollTrigger: {
+            trigger: ".video-header",
+            start: "top 85%"
+        },
+        opacity: 0,
+        y: 30,
+        duration: 1,
+        ease: "power3.out"
+    });
+
+    gsap.from(".video-card", {
+        scrollTrigger: {
+            trigger: ".video-card",
+            start: "top 80%"
+        },
+        opacity: 0,
+        y: 40,
+        duration: 0.8,
+        stagger: 0.2,
+        ease: "power2.out"
+    });
+
+    // 15 Neural photo grid animations
+    gsap.from(".gallery-header", {
+        scrollTrigger: {
+            trigger: ".gallery-header",
+            start: "top 85%"
+        },
+        opacity: 0,
+        y: 30,
+        duration: 1,
+        ease: "power3.out"
+    });
+
+    gsap.from(".gallery-card", {
+        scrollTrigger: {
+            trigger: ".gallery-card",
+            start: "top 85%"
+        },
+        opacity: 0,
+        y: 50,
+        scale: 0.95,
+        duration: 0.8,
+        stagger: 0.05,
+        ease: "power2.out"
+    });
+</script>
+</body>
+</html>

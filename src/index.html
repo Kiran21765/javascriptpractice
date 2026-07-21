@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPIDER-MAN: Web of Code | Interactive Trailer</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,900;1,900&display=swap');
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #020205;
+            overflow: hidden;
+        }
+
+        /* Cinematic Letterbox Bars */
+        .letterbox-top {
+            height: 10vh;
+            background: #000;
+            position: absolute;
+            top: 0; left: 0; width: 100%;
+            z-index: 50;
+            transition: all 1s ease;
+        }
+        .letterbox-bottom {
+            height: 10vh;
+            background: #000;
+            position: absolute;
+            bottom: 0; left: 0; width: 100%;
+            z-index: 50;
+            transition: all 1s ease;
+        }
+
+        /* Chromatic Aberration / Glitch Text */
+        .glitch-text {
+            position: relative;
+            text-shadow:
+                -2px -2px 0 #ff0055,
+                2px 2px 0 #00ffcc;
+        }
+
+        /* Radial flash overlay */
+        .vignette {
+            pointer-events: none;
+            background: radial-gradient(circle, rgba(0,0,0,0) 40%, rgba(2,2,5,1) 100%);
+        }
+    </style>
+</head>
+<body class="text-white h-screen w-screen flex items-center justify-center select-none">
+
+<!-- Cinematic Overlays -->
+<div class="letterbox-top"></div>
+<div class="letterbox-bottom"></div>
+<div class="vignette absolute inset-0 z-40"></div>
+
+<!-- Red/Blue Ambient Flash Container -->
+<div id="flash-bg" class="absolute inset-0 bg-transparent z-10 pointer-events-none transition-colors duration-100"></div>
+
+<!-- 1. INTRO / START SCREEN -->
+<div id="intro-screen" class="absolute inset-0 flex flex-col justify-center items-center z-50 bg-[#020205]">
+    <div class="text-center space-y-6 px-4">
+        <span class="text-xs font-bold tracking-[0.4em] text-red-500 uppercase">Interactive Coding Experience</span>
+        <h1 class="text-5xl md:text-8xl font-black italic tracking-tighter text-white">SPIDER-MAN</h1>
+        <p class="text-zinc-500 text-sm max-w-sm mx-auto">Turn on your computer audio. Click the button below to launch the interactive cinematic trailer.</p>
+        <button id="start-btn" class="relative group overflow-hidden px-10 py-5 bg-red-600 rounded-lg text-xs font-black tracking-[0.3em] uppercase hover:bg-red-500 transition-all duration-300 shadow-2xl shadow-red-600/50">
+            <span class="relative z-10">Launch Trailer</span>
+            <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+        </button>
+    </div>
+</div>
+
+<!-- 2. THE TRAILER STAGE -->
+<div id="stage" class="relative w-full h-full flex items-center justify-center overflow-hidden">
+
+    <!-- Scene 1: Dark City Skyline Silhouette -->
+    <div id="scene-city" class="absolute inset-x-0 bottom-0 h-[40vh] opacity-0 z-20 flex justify-center items-end">
+        <svg class="w-full h-full text-zinc-950 fill-current" viewBox="0 0 1000 300" preserveAspectRatio="none">
+            <path d="M0,300 L0,150 L50,150 L50,180 L100,180 L100,100 L160,100 L160,200 L220,200 L220,80 L280,80 L280,180 L350,180 L350,50 L420,50 L420,220 L480,220 L480,120 L550,120 L550,190 L620,190 L620,70 L700,70 L700,160 L780,160 L780,110 L850,110 L850,210 L920,210 L920,130 L1000,130 L1000,300 Z" />
+        </svg>
+    </div>
+
+    <!-- Dynamic Web Line Shooting Across Screen -->
+    <svg id="web-line" class="absolute inset-0 w-full h-full z-30 pointer-events-none opacity-0" xmlns="http://www.w3.org/2000/svg">
+        <line x1="100%" y1="0%" x2="0%" y2="100%" stroke="white" stroke-width="3" stroke-dasharray="10 5" />
+    </svg>
+
+    <!-- Dynamic Swinging Spider-Man Silhouette -->
+    <div id="spidey-silhouette" class="absolute w-40 h-40 z-30 opacity-0 pointer-events-none">
+        <svg class="w-full h-full fill-current text-red-600 drop-shadow-[0_0_20px_rgba(239,68,68,0.7)]" viewBox="0 0 512 512">
+            <!-- A minimalist clean vector of Spidey crouching/swinging -->
+            <path d="M256,0C114.6,0,0,114.6,0,256s114.6,256,256,256s256-114.6,256-256S397.4,0,256,0z M256,416c-33.1,0-60-26.9-60-60s26.9-60,60-60s60,26.9,60,60S289.1,416,256,416z M353.6,272H158.4c-8.8,0-16-7.2-16-16s7.2-16,16-16h195.2c8.8,0,16,7.2,16,16S362.4,272,353.6,272z"/>
+        </svg>
+    </div>
+
+    <!-- Epic Typography Prompts -->
+    <div id="cinematic-text" class="absolute text-center z-30 pointer-events-none max-w-xl px-6">
+        <h2 id="sub-text" class="text-xs md:text-sm font-bold tracking-[0.5em] text-red-500 uppercase mb-4 opacity-0"></h2>
+        <h1 id="main-text" class="text-4xl md:text-7xl font-black italic tracking-tighter uppercase glitch-text opacity-0"></h1>
+    </div>
+
+    <!-- The Grand Title Drop Logo (SVG Spider Web + Glowing Text) -->
+    <div id="title-drop" class="absolute flex flex-col justify-center items-center z-30 opacity-0 text-center pointer-events-none">
+        <svg class="w-32 h-32 md:w-48 md:h-48 text-red-600 fill-none stroke-current stroke-2 mb-6 drop-shadow-[0_0_15px_rgba(239,68,68,0.6)]" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="10" />
+            <circle cx="50" cy="50" r="25" stroke-dasharray="4 2" />
+            <circle cx="50" cy="50" r="40" stroke-dasharray="5 3" />
+            <line x1="50" y1="0" x2="50" y2="100" />
+            <line x1="0" y1="50" x2="100" y2="50" />
+            <line x1="15" y1="15" x2="85" y2="85" />
+            <line x1="15" y1="85" x2="85" y2="15" />
+        </svg>
+        <h1 class="text-5xl md:text-8xl font-black italic tracking-tighter uppercase text-white drop-shadow-[0_0_30px_rgba(239,68,68,0.8)]">
+            SPIDER-MAN
+        </h1>
+        <span class="text-xs font-bold tracking-[0.6em] text-cyan-400 uppercase mt-4 block">WEB OF CODE</span>
+    </div>
+
+    <!-- End screen Interactive Sandbox (Draw webs with clicks!) -->
+    <div id="sandbox-ui" class="absolute inset-0 z-30 pointer-events-none opacity-0 flex flex-col justify-between p-12">
+        <div class="text-center">
+            <span class="text-xs font-black tracking-widest text-zinc-500 uppercase">Trailer Finished</span>
+            <h3 class="text-lg font-bold text-white mt-1">Click anywhere to sling webs</h3>
+        </div>
+        <div class="flex justify-center">
+            <button id="replay-btn" class="pointer-events-auto border border-zinc-800 hover:border-red-600 text-zinc-400 hover:text-white px-8 py-3 rounded-full text-xs font-bold uppercase tracking-widest transition duration-300">
+                Replay Trailer
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<!-- GSAP (GreenSock Animation Platform) CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<script>
+    // --- 1. WEB AUDIO SYNTH ENGINE (Movie Trailer SFX) ---
+    let audioCtx;
+
+    function initAudio() {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+    }
+
+    // Deep Cinematic Bass Drop (The Hans Zimmer "BWAHH")
+    function playBassDrop() {
+        initAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(80, audioCtx.currentTime);
+        // Sweep frequency down to sub frequencies
+        osc.frequency.exponentialRampToValueAtTime(25, audioCtx.currentTime + 1.5);
+
+        gain.gain.setValueAtTime(0.5, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 1.5);
+
+        osc.start();
+        osc.stop(audioCtx.currentTime + 1.5);
+    }
+
+    // Web Shooting Whip Sound (High-frequency sweep + noise)
+    function playSlingSound() {
+        initAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(1200, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.3);
+
+        gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.3);
+    }
+
+    // High Pitch Tension Ring
+    function playTensionTone() {
+        initAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.0, audioCtx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.15, audioCtx.currentTime + 1.5);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 3);
+
+        osc.start();
+        osc.stop(audioCtx.currentTime + 3);
+    }
+
+
+    // --- 2. TRAILER CINEMATIC TIMELINE ---
+    const startBtn = document.getElementById('start-btn');
+    const introScreen = document.getElementById('intro-screen');
+    const mainText = document.getElementById('main-text');
+    const subText = document.getElementById('sub-text');
+    const flashBg = document.getElementById('flash-bg');
+
+    startBtn.addEventListener('click', () => {
+        initAudio();
+
+        // Fade out intro screen
+        gsap.to(introScreen, {
+            opacity: 0,
+            duration: 0.8,
+            onComplete: () => {
+                introScreen.style.display = 'none';
+                runTrailer();
+            }
+        });
+    });
+
+    function flashScreen(color, duration = 0.1) {
+        flashBg.style.backgroundColor = color;
+        setTimeout(() => {
+            flashBg.style.backgroundColor = 'transparent';
+        }, duration * 1000);
+    }
+
+    function runTrailer() {
+        const tl = gsap.timeline();
+
+        // --- Beat 1: The Warning ---
+        tl.call(() => { playBassDrop(); playTensionTone(); flashScreen('rgba(239, 68, 68, 0.2)', 0.3); })
+          .call(() => { subText.textContent = "This Fall"; mainText.textContent = "A Code Runs Loose"; })
+          .to(["#sub-text", "#main-text"], { opacity: 1, y: 0, scale: 1, duration: 0.8 })
+          .to(["#sub-text", "#main-text"], { opacity: 0, scale: 1.1, duration: 1, delay: 1 });
+
+        // --- Beat 2: The Shift ---
+        tl.call(() => { playBassDrop(); flashScreen('rgba(6, 182, 212, 0.2)', 0.3); })
+          .call(() => { subText.textContent = "When Reality Shatters"; mainText.textContent = "Bugs Will Rise"; })
+          .to(["#sub-text", "#main-text"], { opacity: 1, duration: 0.5 })
+          .to("#stage", { scale: 1.05, duration: 1.5, ease: "sine.inOut" }, "-=0.5")
+          .to(["#sub-text", "#main-text"], { opacity: 0, y: -20, duration: 0.6 });
+
+        // --- Beat 3: The Threat (Fast Action Cuts) ---
+        tl.to("#scene-city", { opacity: 1, y: 0, duration: 1 })
+          .call(() => { playSlingSound(); })
+          // Swing Spidey across screen
+          .fromTo("#spidey-silhouette",
+            { opacity: 1, x: "-100%", y: "50%", scale: 0.5, rotation: -45 },
+            { x: "120vw", y: "-20%", scale: 1.5, rotation: 15, duration: 1.2, ease: "power2.inOut" }
+          )
+          .to("#scene-city", { scale: 1.1, duration: 1.2 }, "-=1.2")
+          .to("#spidey-silhouette", { opacity: 0, duration: 0.1 });
+
+        // --- Beat 4: Glitch Sequence ---
+        tl.call(() => {
+            playBassDrop();
+            flashScreen('#fff', 0.15);
+            // Camera Shake
+            gsap.fromTo("#stage", { x: -15 }, { x: 15, duration: 0.05, repeat: 10, yoyo: true });
+        })
+        .call(() => { subText.textContent = "Only One Hero"; mainText.textContent = "Can Refactor"; })
+        .to(["#sub-text", "#main-text"], { opacity: 1, duration: 0.1 })
+        .to(["#sub-text", "#main-text"], { opacity: 0, duration: 0.4, delay: 1 });
+
+        // --- Beat 5: THE TITLE DROP (Grand Finale) ---
+        tl.call(() => {
+            playBassDrop();
+            flashScreen('#ef4444', 0.4);
+            gsap.fromTo("#stage", { x: -30, y: -30 }, { x: 30, y: 30, duration: 0.03, repeat: 15, yoyo: true });
+        })
+        .to("#title-drop", { opacity: 1, scale: 1, duration: 0.8, ease: "back.out(1.5)" })
+        .to("#title-drop", { filter: "drop-shadow(0 0 50px rgba(239,68,68,1))", duration: 1.5, repeat: -1, yoyo: true })
+        .to("#scene-city", { opacity: 0.3, duration: 1 }, "-=1")
+
+        // --- Transition to Interactive End Sandbox ---
+        .to("#title-drop", { scale: 0.8, y: -100, duration: 1.5, delay: 2, ease: "power3.inOut" })
+        .to("#sandbox-ui", { opacity: 1, pointerEvents: "auto", duration: 1 }, "-=1");
+    }
+
+
+    // --- 3. INTERACTIVE SLINGING SANDBOX ---
+    // Allow users to generate visual web-slings on click
+    const stage = document.getElementById('stage');
+
+    stage.addEventListener('mousedown', (e) => {
+        // Only trigger if clicking stage background (not on the replay button)
+        if (e.target.id === 'stage' || e.target.closest('#title-drop') || e.target.id === 'scene-city') {
+            playSlingSound();
+            createSlingWeb(e.clientX, e.clientY);
+        }
+    });
+
+    function createSlingWeb(targetX, targetY) {
+        // Choose a random point on screen edge to attach web line from
+        const screenEdges = [
+            { x: 0, y: 0 },
+            { x: window.innerWidth, y: 0 },
+            { x: 0, y: window.innerHeight },
+            { x: window.innerWidth, y: window.innerHeight }
+        ];
+        const startPoint = screenEdges[Math.floor(Math.random() * screenEdges.length)];
+
+        // Create SVG line
+        const svgNS = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(svgNS, "svg");
+        svg.setAttribute("class", "absolute inset-0 w-full h-full pointer-events-none z-20");
+
+        const line = document.createElementNS(svgNS, "line");
+        line.setAttribute("x1", startPoint.x);
+        line.setAttribute("y1", startPoint.y);
+        line.setAttribute("x2", startPoint.x); // Start drawing from the anchor point
+        line.setAttribute("y2", startPoint.y);
+        line.setAttribute("stroke", "#ffffff");
+        line.setAttribute("stroke-width", "2.5");
+        line.setAttribute("drop-shadow", "0 0 5px #fff");
+
+        svg.appendChild(line);
+        stage.appendChild(svg);
+
+        // Animate line stretching out to target click coordinate
+        gsap.to(line, {
+            attr: { x2: targetX, y2: targetY },
+            duration: 0.15,
+            ease: "power3.out",
+            onComplete: () => {
+                // Snap back slightly (recoil animation)
+                gsap.to(line, {
+                    opacity: 0,
+                    duration: 0.8,
+                    delay: 0.3,
+                    onComplete: () => svg.remove()
+                });
+            }
+        });
+    }
+
+    // Replay Button Setup
+    document.getElementById('replay-btn').addEventListener('click', () => {
+        gsap.killTweensOf("*");
+        gsap.set(["#title-drop", "#sandbox-ui", "#scene-city", "#spidey-silhouette"], { clearProps: "all" });
+        runTrailer();
+    });
+</script>
+</body>
+</html>

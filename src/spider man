@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPIDER-MAN: Action Clip</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,900;1,900&display=swap');
+        body { font-family: 'Montserrat', sans-serif; background-color: #000; overflow: hidden; margin: 0; padding: 0; }
+        .yt-bg-wrapper { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100vw; height: 56.25vw; min-height: 100vh; min-width: 177.77vh; pointer-events: none; }
+    </style>
+</head>
+<body class="text-white h-screen w-screen flex items-center justify-center select-none bg-black">
+
+<!-- YouTube Video Background -->
+<div id="trailer-video-container" class="absolute inset-0 z-0 opacity-0 pointer-events-none overflow-hidden bg-black">
+    <div id="yt-player" class="yt-bg-wrapper"></div>
+</div>
+
+<!-- INTRO SCREEN -->
+<div id="intro-screen" class="absolute inset-0 flex flex-col justify-center items-center z-50 bg-[#000]">
+    <div class="text-center space-y-6 px-4">
+        <h1 class="text-5xl md:text-8xl font-black italic tracking-tighter text-white drop-shadow-[0_0_20px_rgba(239,68,68,0.8)]">SPIDER-MAN</h1>
+        <p class="text-zinc-500 text-sm max-w-lg mx-auto">
+            High-Quality Action Clip (Pure Spider-Man).<br/>
+        </p>
+        <button id="start-btn" class="relative group overflow-hidden px-10 py-5 bg-red-600 rounded-lg text-xs font-black tracking-[0.3em] uppercase transition-all duration-300 shadow-2xl shadow-red-600/50 opacity-50 cursor-not-allowed">
+            <span class="relative z-10" id="btn-text">LOADING HIGH-RES VIDEO...</span>
+        </button>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<script>
+    // --- 1. YOUTUBE IFRAME API ---
+    let player;
+    let videoReady = false;
+
+    const tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    const firstScriptTag = document.getElementsByTagName('script')[0];
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+    function onYouTubeIframeAPIReady() {
+        player = new YT.Player('yt-player', {
+            videoId: 'JfVOs4VSpmA', // Spider-Man No Way Home Trailer
+            playerVars: {
+                'playsinline': 1,
+                'controls': 0, // No controls, no text overlays
+                'disablekb': 1,
+                'fs': 0,
+                'rel': 0,
+                'showinfo': 0,
+                'mute': 0,
+                'start': 130, // Skips all trailer text, jumps directly to the Doc Ock bridge fight action scene
+                'end': 160,   // Plays 30 seconds of pure action
+                'modestbranding': 1,
+                'vq': 'hd1080' // Force high quality 1080p
+            },
+            events: {
+                'onReady': onPlayerReady,
+                'onStateChange': onPlayerStateChange
+            }
+        });
+    }
+
+    function onPlayerReady(event) {
+        videoReady = true;
+        // Attempt to force high quality
+        event.target.setPlaybackQuality('hd1080');
+
+        const btn = document.getElementById('start-btn');
+        const btnText = document.getElementById('btn-text');
+        btn.classList.remove('opacity-50', 'cursor-not-allowed');
+        btn.classList.add('hover:bg-red-500');
+        btnText.textContent = "PLAY VIDEO";
+    }
+
+    function onPlayerStateChange(event) {
+        // Automatically loop the 30-second action clip when it ends
+        if (event.data === YT.PlayerState.ENDED) {
+            player.seekTo(130);
+            player.playVideo();
+        }
+    }
+
+    // --- 2. START LOGIC ---
+    const startBtn = document.getElementById('start-btn');
+    const introScreen = document.getElementById('intro-screen');
+
+    startBtn.addEventListener('click', () => {
+        if (!videoReady) return;
+
+        // Fade out intro and play video directly
+        gsap.to(introScreen, {
+            opacity: 0,
+            duration: 0.8,
+            onComplete: () => {
+                introScreen.style.display = 'none';
+
+                player.seekTo(130);
+                player.setPlaybackQuality('hd1080'); // Force quality again on play
+                player.playVideo();
+
+                // Fade the pure action video in
+                gsap.to('#trailer-video-container', { opacity: 1, duration: 1.5 });
+            }
+        });
+    });
+</script>
+</body>
+</html>
